@@ -1,6 +1,6 @@
 # `TL;DR` for Software Counters mode rr
 
-Software Counters mode rr, is a modified version of the [rr](https://github.com/rr-debugger/rr.git) debugger that allows users to do record/replay style debugging without requiring Hardware Performance counters from your CPU (upstream rr requires access to CPU Hardware Performance counters to function).
+_Software Counters mode_ rr, is a modified version of the [rr](https://github.com/rr-debugger/rr.git) debugger that allows users to do record/replay style debugging without requiring Hardware Performance counters from your CPU (upstream rr requires access to CPU Hardware Performance counters to function).
 
 This is a new feature provided to rr.
 
