@@ -131,7 +131,7 @@ See https://wiki.debian.org/Debuginfod for more information.
 After you have installed the build dependencies for your particular distribution, we can build and install
 Software Counters mode `rr`.
 
-## Step 0: Clone the repository with submodules
+## Step 0: Clone the repository
 
 ```
 $ git clone https://github.com/sidkshatriya/rr.soft
