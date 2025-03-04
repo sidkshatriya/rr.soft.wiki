@@ -204,9 +204,9 @@ Running the test suite should take some time. You should see a few failures but 
 CPU HW performance counters help measure the exact "progress" of a program being recorded. The progress is measured as e.g. "Number of conditional branches executed since thread start." This "progress" is commonly called "ticks". These "ticks" are critical for exact program replay and/or reverse debugging. When running rr in Software Counters mode,
 rr doesn't ask the Linux kernel for "ticks". But some deterministic measure of "ticks" is required. So Software Counters mode `rr` dynamically inserts code that performs the incrementing of program progress. This happens at selected conditional jumps in the program. An unconditional jump instruction (`jmp`) overwrites the conditional jump instruction to jump to a dynamically allocated code stub that performs the increment of the current "ticks" and then performs the original conditional jump that jumps back to the original program execution. This tick increment happens transparently to normal program logical flow. Note that this dynamic instrumentation is only necessary for programs that have not received static instrumentation via custom compiler plugins (see below).
 
-In order to do this whole process outlined above, `rr` must know how to hunt for conditional jumps in program code. It is difficult to simply start searching the whole binary for conditional jump instructions. Here symbol tables help. Distributions usually strip out all symbol information from programs. Using `debuginfod`, Software Counters mode `rr` can download the debuginfo files to get the function address range information. This allows Software Counters mode `rr` to know where to hunt for conditional jumps in the binary / shared object. (For programs *you* are creating/customizing, don't strip the symbol table as the debuginfod will not be available from distribution debuginfod servers)
+In order to do this whole process outlined above, `rr` must know how to hunt for conditional jumps in program code. It is difficult to simply start searching the whole binary for conditional jump instructions. Here symbol tables help. Linux distributions usually strip out all symbol information from programs. Using `debuginfod`, Software Counters mode `rr` can download the debug information files to get the function address range information. This allows Software Counters mode `rr` to know which address ranges to hunt for conditional jumps in the binary/shared object. (For programs _you_ are creating/customizing, don't strip the symbol table as the debugging information is not available from the Linux distribution's `debuginfod` servers)
 
-Fetching of `debuginfo` happens transparently and automatically. Sometimes it may take some time to download stuff from the debuginfod servers. When it is taking too long, `rr` when recording may show you a message like this (example):
+Fetching of debugging info happens transparently and automatically. Sometimes it may take some time to download stuff from the `debuginfod` servers. When it is taking too long, `rr` when recording may show you a message on stderr like this (example):
 
 ```
 === Please wait, it might take some more time to fetch debugging information for /usr/bin/gcc 
@@ -217,28 +217,27 @@ Fetching of `debuginfo` happens transparently and automatically. Sometimes it ma
 
 See the above FAQ answer before reading this answer first for background.
 
-As mentioned in the above answer, Software Counters mode `rr` needs to know where conditional branch instructions are in a binary or shared object. Once it knows that, it will dynamically patch some of them so that they increment program progress or "ticks" -- this needs to be done as CPU HW performance counters are not used when running in Software Counters mode.
+As mentioned in the above answer, Software Counters mode `rr` needs to know where conditional branch instructions are in a binary or shared object. Once it knows that, it will dynamically patch some of them so when the program runs under `rr` program progress or "ticks" can be incremented. This needs to be done as CPU HW performance counters are not used when running in Software Counters mode.
 
-If we had to hunt again and again for these conditional branch instructions, it would cost CPU time. `~/.cache/rr` stores the location of these conditional jump instructions that need to be patched. Each file in `~/.cache/rr` stores the location of various conditional jump instructions for a particular binary / shared object only. As each ELF object contains a unique build id, each file is named after the build id. So if there are two versions of `firefox` each on would have a separate file in `~/.cache/rr`.
+If Software Counters mode `rr` had to hunt again and again for these conditional branch instructions, it would cost CPU time. `~/.cache/rr` stores the location of these conditional jump instructions that need to be patched. Each file in `~/.cache/rr` stores the location of various conditional jump instructions for a particular binary / shared object only. As each ELF object contains a unique build id, each file is named after the build id. So if there are two versions of `firefox` each on would have a separate file in `~/.cache/rr`.
 
-The cache is just a cache. You could delete it and Software Counters mode record/replay would still work properly. The purpose of this cache is just to avoid "hunting" for the locations of these conditional branch instructions repeatedly.
+The cache is just a real cache. You could delete it and Software Counters mode record/replay would still work properly. The purpose of this cache is just to avoid "hunting" for the locations of these conditional branch instructions repeatedly.
 
 # Isn't dynamic instrumentation slow and/or fragile ?
 _Or how I learned to love compiler plugins_ 
 
 Software Counters mode `rr` does lightweight dynamic instrumentation of programs since "ticks" from CPU HW performance counters are not available. Yes, dynamic instrumentation of code to provide required deterministic "ticks" slows things down and can sometimes be fragile.
 
-But if record/replay *without* access to CPU HW counters is valuable to you and you're finding things
+But if record/replay *without* access to CPU HW peformance counters is valuable to you and you're finding things
 a bit slow, compiler plugins have been made available to compile your C++/C program programs and bake in statically instrumented software counters.
 
 Think of this as conceptually similar to compiling your program with ASAN i.e. `-fsanitize=address` 
 Here the custom compiler plugin **statically instruments code** to provide deterministic "ticks" to `rr` so that 
-(a) you still don't need access to CPU HW counters; _and_ (b) don't get the biggish slow-down associated with 
-dynamic instrumentation.
+(a) you still don't need access to CPU HW performance counters; _and_ (b) you don't get the biggish slow-down associated with 
+pure dynamic instrumentation.
 
 Record/replay for the statically instrumented code, while faster than dynamically instrumented code, is sadly still slower than traditional `rr` with HW performance counters but using software counters can be (a) more reliable in some contexts 
-(CPU HW performance counters are supposed to be fully deterministic but sometimes that is not the case) and; (b) the only 
-possibility in some environments like containers or cloud VMs.
+(CPU HW performance counters are supposed to be fully deterministic and reliable but sometimes that is not the case) and; (b) the only possibility in some environments like containers or cloud VMs.
 
 The statically instrumented binary built using the compiler plugin will run faster when compared with pure dynamic
 instrumented. Note that **dynamic instrumentation for some parts of the program e.g. the dynamically
@@ -256,22 +255,25 @@ There are two versions of the compiler plugin `libSoftwareCountersGcc.so` for gc
 clang 18/19.
 
 ```bash
-# Please note that it is NOT compulsory to do this, the fallback is dynamic instrumentation
+# Please note that it is NOT compulsory to do compile with the plugin, the fallback is dynamic instrumentation
 $ g++ -o hello -fplugin=~/libSoftwareCountersGcc.so hello.cpp
 # Alternatively:
-$ clang -o hello -fpass-plugin=./libSoftwareCounters.so hello.cpp
+$ clang -o hello -fpass-plugin=~/libSoftwareCounters.so hello.cpp
 
 # Due to static instrumentation, software counters record/replay can be faster and more robust
 $ rr record -W ./hello
 $ rr replay -W
 ```
 
-**Please note the statically instrumented program can still run normally without `rr`**
+## Statically instrumented programs will run normally without `rr`
+
+Please note the statically instrumented program can still run normally without `rr`
 ```bash
 $ ./hello
+# Runs normally
 ```
 
-# Why Software Counters mode not upstreamed to [`rr`](https://github.com/rr-debugger/rr.git) ?
+# Why is Software Counters mode feature not upstreamed to [`rr`](https://github.com/rr-debugger/rr.git) ?
 
 It may be in the future.
 
