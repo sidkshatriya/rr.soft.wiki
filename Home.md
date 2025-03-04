@@ -134,8 +134,7 @@ Software Counters mode `rr`.
 ## Step 0: Clone the repository with submodules
 
 ```
-# ‼️ Need to clone the git submodules too !
-$ git clone https://github.com/sidkshatriya/rr.soft --recursive
+$ git clone https://github.com/sidkshatriya/rr.soft
 ```
 
 ## Step 1: Build a compiler plugin
