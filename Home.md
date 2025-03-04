@@ -1,0 +1,299 @@
+# `TL;DR` for Software Counters mode rr
+
+Software Counters mode rr, is a modified version of the [rr](https://github.com/rr-debugger/rr.git) debugger that allows users to do record/replay style debugging without requiring Hardware Performance counters from your CPU (upstream rr requires access to CPU Hardware Performance counters to function).
+
+This is a new feature provided to rr.
+
+Hardware Performance counters are usually not available in cloud VMs and containers. Removing this restriction allows rr to be used in many more scenarios.
+
+_Instead of traditionally invoking:_
+```bash
+$ rr record <your-program>
+# ‼️ Invariably debug issues on why rr is complaining about not having access
+#    to hardware counters
+# ‼️ Alternatively suffer from unreliable/high latency counters
+# ‼️ Abandon rr if you are in a cloud VM. Most cloud providers don't give
+#    access to CPU Hardware Performance counters
+
+# If the record went smoothly
+$ rr replay
+```
+
+_With "Software counters mode" rr, you simply invoke:_
+```bash
+# -W means Software Counters mode
+$ rr record -W <your-program>
+# Don't worry about CPU HW performance counters at all 😄 ! Profit !
+
+# ⚠️ Must specify -W during replay also
+$ rr replay -W 
+```
+
+See below for detailed information on how to build **Software Counters mode** `rr`.
+
+# Introduction
+
+First go ahead and install the [Dependencies](#install-build-dependencies).
+
+Software counters mode `rr` has slightly different package dependencies compared to upstream `rr`.
+
+Currently the following distributions are supported:
+- Fedora 40, 41
+- Ubuntu 24.10, 24.10
+- Debian Unstable
+
+Why so few ? In short the distribution needs *robust* [`debuginfod`](https://documentation.ubuntu.com/server/reference/debugging/about-debuginfod/index.html) support. See [here](#how-does-software-counters-mode-rr-work--why-does-it-require-debuginfod-) for more detailed information on why `debuginfod` is necessary.
+
+# Install Build Dependencies
+ 
+Note that this is slightly different from https://github.com/rr-debugger/rr/wiki/Building-And-Installing
+because of additional packages needed when doing record/replay with software counters. 
+
+Also, Ubuntu and Debian requires setting a environment variable (see below).
+
+## Fedora (Works on Fedora 40 & Fedora 41)
+
+```bash
+$ sudo dnf install cmake ninja-build g++ gcc clang rocksdb rocksdb-devel \
+bzip2-devel gflags gflags-devel snappy snappy-devel zlib zlib-devel lz4 lz4-devel \
+zstd libzstd-devel zydis zydis-devel zycore-c zycore-c-devel capnproto \
+capnproto-libs capnproto-devel gdb lldb python3-pexpect fd-find \
+elfutils-debuginfod-client
+```
+
+Fedora provides great support for `debuginfod` out of the box. No specfic
+configuration or environment variables need to be set explicitly. However,
+if you're curious, see https://fedoraproject.org/wiki/Debuginfod for some
+fedora specific `debuginfod` information.
+  
+## Ubuntu (Works on Oracular Oriole 24.10, Plucky Puffin 25.04)
+
+```bash
+$ sudo apt install cmake ninja-build gcc g++ clang librocksdb-dev gdb lldb libzydis-dev \
+pkg-config python3-pexpect capnproto libcapnp-dev debuginfod fd-find gcc-14-plugin-dev g++
+```
+
+Invoke the following command in your shell as we need the following environment variable:
+```bash
+# if using bash
+$ export DEBUGINFOD_URLS="https://debuginfod.ubuntu.com"
+# if using fish
+$ set -gx DEBUGINFOD_URLS "https://debuginfod.ubuntu.com"
+```
+
+**It is important that this environment variable is defined when
+running with software counters otherwise record/replay wont work properly**
+
+**It is best to add this to startup `config.fish` or `.bashrc` as this is a critical 
+environmental variable when using software counters.**
+
+Note: Setting this environment variable is not necessary on Fedora
+
+See https://ubuntu.com/server/docs/about-debuginfod for more details
+
+### Issues for older Ubuntu releases only
+
+- Ubuntu `24.04` is not supported as the following command (for example) fails:
+```bash
+$ debuginfod-find -v debuginfo /usr/bin/ls
+```
+
+## Debian (Works on Debian Unstable)
+
+```bash
+sudo apt install cmake ninja-build clang gcc g++ librocksdb-dev gdb lldb libzydis-dev \
+pkg-config python3-pexpect capnproto libcapnp-dev debuginfod fd-find
+```
+
+Invoke the following command in your shell as we need the following environment variable:
+```bash
+# if using bash
+$ export DEBUGINFOD_URLS="https://debuginfod.debian.net"
+# if using fish
+$ set -gx DEBUGINFOD_URLS "https://debuginfod.debian.net"
+```
+
+**It is important that this environment variable is defined when
+running with software counters otherwise record/replay wont work properly**
+
+**It is best to add this to startup config.fish or .bashrc as this is a critical 
+environmental variable when using software counters.**
+
+See https://wiki.debian.org/Debuginfod for more information.
+
+### Issues for older Debian releases only
+
+- Compile of the `clang` plugin does not work on Debian bookworm is using an old version of llvm i.e. llvm 14
+- Compile of the `gcc` plugin fails on `gcc-12`
+
+# Building & Installing
+
+After you have installed the build dependencies for your particular distribution, we can build and install
+Software Counters mode `rr`.
+
+## Step 0: Clone the repository with submodules
+
+```
+# ‼️ Need to clone the git submodules too !
+$ git clone https://github.com/sidkshatriya/rr.soft --recursive
+```
+
+## Step 1: Build a compiler plugin
+
+The `clang` and `gcc` compiler plugins can statically instrument your code with software counters to 
+increment "ticks" during program execution. This speeds up record/replay. However, it is not necessary
+to use them if you don't want to.
+
+Even if you _don't_ intend to use the compiler plugins to speed up reverse debugging,
+it is necessary to build the `clang` plugin at least (as that is used by Software Counters
+mode rr internally).
+ 
+### Step 1a: Building the `clang` plugin (compulsory)
+```bash
+$ sudo dnf install make cmake ninja-build clang llvm-devel
+
+$ cd rr.soft/compiler-plugins/SoftwareCountersClangPlugin
+
+# This will install libSoftwareCounters.so to ~/
+$ make hinstall
+```
+
+### Step 1b: Building the `gcc` plugin (optional)
+```bash
+$ sudo dnf install gcc-plugin-devel make g++
+
+$ cd rr.soft/compiler-plugins/SoftwareCountersGccPlugin
+
+# This will install libSoftwareCountersGcc.so to ~/
+$ make hinstall
+```
+
+### Step 2: Build and install Software Counters mode rr
+
+It is critical to build rr in Release mode for good performance.
+
+```bash
+# enter the top level directory which you had git cloned above
+$ cd rr.soft
+$ mkdir build
+$ cd build
+# Make sure ~/.local/bin is in your PATH environment variable
+# ‼️ It is critical to build rr in Release mode for good performance
+$ cmake .. -GNinja -DCMAKE_INSTALL_PREFIX=~/.local -DCMAKE_BUILD_TYPE=Release
+$ ninja install -j
+
+# Test that record/replay works !
+# Make sure DEBUGINFO_URLS environment variable is defined
+# Make sure your network connection is available so that debuginfo can be fetch from
+# distribution servers
+$ rr record -W -- ls
+$ rr replay -a
+```
+
+### Step 3: [Optional] Run the test suite to make sure everything works
+```bash
+# Use higher levels of parallelization if you have more spare CPUs
+$ ctest -j 4
+```
+
+Running the test suite should take some time. You should see a few failures but otherwise 99% of the tests should pass
+
+
+# How does Software Counters mode `rr` work ? Why does it require `debuginfod` ?
+
+CPU HW performance counters help measure the exact "progress" of a program being recorded. The progress is measured as e.g. "Number of conditional branches executed since thread start." This "progress" is commonly called "ticks". These "ticks" are critical for exact program replay and/or reverse debugging. When running rr in Software Counters mode,
+rr doesn't ask the Linux kernel for "ticks". But some deterministic measure of "ticks" is required. So Software Counters mode `rr` dynamically inserts code that performs the incrementing of program progress. This happens at selected conditional jumps in the program. An unconditional jump instruction (`jmp`) overwrites the conditional jump instruction to jump to a dynamically allocated code stub that performs the increment of the current "ticks" and then performs the original conditional jump that jumps back to the original program execution. This tick increment happens transparently to normal program logical flow. Note that this dynamic instrumentation is only necessary for programs that have not received static instrumentation via custom compiler plugins (see below).
+
+In order to do this whole process outlined above, `rr` must know how to hunt for conditional jumps in program code. It is difficult to simply start searching the whole binary for conditional jump instructions. Here symbol tables help. Distributions usually strip out all symbol information from programs. Using `debuginfod`, Software Counters mode `rr` can download the debuginfo files to get the function address range information. This allows Software Counters mode `rr` to know where to hunt for conditional jumps in the binary / shared object. (For programs *you* are creating/customizing, don't strip the symbol table as the debuginfod will not be available from distribution debuginfod servers)
+
+Fetching of `debuginfo` happens transparently and automatically. Sometimes it may take some time to download stuff from the debuginfod servers. When it is taking too long, `rr` when recording may show you a message like this (example):
+
+```
+=== Please wait, it might take some more time to fetch debugging information for /usr/bin/gcc 
+   (it will be cached for fast access in the future)...
+```
+
+# What are the files being created in `~/.cache/rr` ?
+
+See the above FAQ answer before reading this answer first for background.
+
+As mentioned in the above answer, Software Counters mode `rr` needs to know where conditional branch instructions are in a binary or shared object. Once it knows that, it will dynamically patch some of them so that they increment program progress or "ticks" -- this needs to be done as CPU HW performance counters are not used when running in Software Counters mode.
+
+If we had to hunt again and again for these conditional branch instructions, it would cost CPU time. `~/.cache/rr` stores the location of these conditional jump instructions that need to be patched. Each file in `~/.cache/rr` stores the location of various conditional jump instructions for a particular binary / shared object only. As each ELF object contains a unique build id, each file is named after the build id. So if there are two versions of `firefox` each on would have a separate file in `~/.cache/rr`.
+
+The cache is just a cache. You could delete it and Software Counters mode record/replay would still work properly. The purpose of this cache is just to avoid "hunting" for the locations of these conditional branch instructions repeatedly.
+
+# Isn't dynamic instrumentation slow and/or fragile ?
+_Or how I learned to love compiler plugins_ 
+
+Software Counters mode `rr` does lightweight dynamic instrumentation of programs since "ticks" from CPU HW performance counters are not available. Yes, dynamic instrumentation of code to provide required deterministic "ticks" slows things down and can sometimes be fragile.
+
+But if record/replay *without* access to CPU HW counters is valuable to you and you're finding things
+a bit slow, compiler plugins have been made available to compile your C++/C program programs and bake in statically instrumented software counters.
+
+Think of this as conceptually similar to compiling your program with ASAN i.e. `-fsanitize=address` 
+Here the custom compiler plugin **statically instruments code** to provide deterministic "ticks" to `rr` so that 
+(a) you still don't need access to CPU HW counters; _and_ (b) don't get the biggish slow-down associated with 
+dynamic instrumentation.
+
+Record/replay for the statically instrumented code, while faster than dynamically instrumented code, is sadly still slower than traditional `rr` with HW performance counters but using software counters can be (a) more reliable in some contexts 
+(CPU HW performance counters are supposed to be fully deterministic but sometimes that is not the case) and; (b) the only 
+possibility in some environments like containers or cloud VMs.
+
+The statically instrumented binary built using the compiler plugin will run faster when compared with pure dynamic
+instrumented. Note that **dynamic instrumentation for some parts of the program e.g. the dynamically
+loaded `libc.so` will still happen automatically though, even though the main program may have been statically instrumented
+with the compiler plugin**.
+
+**Please note that using this compiler plugins is optional for the programs you are developing, the fallback is always dynamic instrumentation. Reach for these compiler plugins only when the deterministic record/replay is slow or fragile**
+
+Static instrumentation will only work for C/C++ programs you choose to statically instrument with the compiler plugins as the
+compiler plugins are only available for `gcc` and `clang`.
+
+## Compiler Plugin usage example
+
+There are two versions of the compiler plugin `libSoftwareCountersGcc.so` for gcc 13/14 and `libSoftwareCounters.so` for
+clang 18/19.
+
+```bash
+# Please note that it is NOT compulsory to do this, the fallback is dynamic instrumentation
+$ g++ -o hello -fplugin=~/libSoftwareCountersGcc.so hello.cpp
+# Alternatively:
+$ clang -o hello -fpass-plugin=./libSoftwareCounters.so hello.cpp
+
+# Due to static instrumentation, software counters record/replay can be faster and more robust
+$ rr record -W ./hello
+$ rr replay -W
+```
+
+**Please note the statically instrumented program can still run normally without `rr`**
+```bash
+$ ./hello
+```
+
+# Why Software Counters mode not upstreamed to [`rr`](https://github.com/rr-debugger/rr.git) ?
+
+It may be in the future.
+
+The ability to run `rr` without CPU HW performance counters is a large feature patch and 
+would require additional time and effort to get merged upstream. It also depends on whether `rr` maintainers
+want dynamic/static instrumentation in their codebase or wish to continue keeping `rr` purely CPU HW performance
+counters based.
+
+The current objective is to get people to get playing with this feature and see how it goes from there !
+
+# Why does Software Counters mode not support aarch64 ?
+
+Support for aarch64 exists, but it has not been publicly released. Watch this space !
+
+# What Linux distributions are supported ?
+
+Currently the following distributions are supported:
+- Fedora 40, 41
+- Ubuntu 24.10, 24.10
+- Debian Unstable
+
+Why so few ? In short the distribution needs *robust* [`debuginfod`](https://documentation.ubuntu.com/server/reference/debugging/about-debuginfod/index.html) support. See [here](#how-does-software-counters-mode-rr-work--why-does-it-require-debuginfod-) for more detailed information on why `debuginfod` is necessary.
+
+---
+This Wiki is made available under the MIT License
