@@ -167,7 +167,7 @@ $ cd rr.soft/compiler-plugins/SoftwareCountersGccPlugin
 $ make hinstall
 ```
 
-### Step 2: Build and install Software Counters mode rr
+## Step 2: Build and install Software Counters mode rr
 
 It is critical to build rr in Release mode for good performance.
 
@@ -189,14 +189,15 @@ $ rr record -W -- ls
 $ rr replay -a
 ```
 
-### Step 3: [Optional] Run the test suite to make sure everything works
+## Step 3: [Optional] Run the test suite to make sure everything works
 ```bash
 # Use higher levels of parallelization if you have more spare CPUs
 $ ctest -j 4
 ```
 
-Running the test suite should take some time. You should see a few failures but otherwise 99% of the tests should pass
+Please note that fresh builds can sometimes take ~10s (depending on your internet connection) for the `ctest` to start showing output as debugging information is fetched and processed. Subsequent `ctest` runs will not have this delay.
 
+Running the test suite should take some time. You should see a few failures but otherwise 98% or 99% of the tests should pass
 
 # How does Software Counters mode `rr` work ? Why does it require `debuginfod` ?
 
@@ -221,6 +222,38 @@ As mentioned in the above answer, Software Counters mode `rr` needs to know wher
 If Software Counters mode `rr` had to hunt again and again for these conditional branch instructions, it would cost CPU time. `~/.cache/rr` stores the location of these conditional jump instructions that need to be patched. Each file in `~/.cache/rr` stores the location of various conditional jump instructions for a particular binary / shared object only. As each ELF object contains a unique build id, each file is named after the build id. So if there are two versions of `firefox` each on would have a separate file in `~/.cache/rr`.
 
 The cache is just a real cache. You could delete it and Software Counters mode record/replay would still work properly. The purpose of this cache is just to avoid "hunting" for the locations of these conditional branch instructions repeatedly.
+
+# Is an internet connection required to run the Software Counters mode `rr` ?
+
+Short answer: _Sometimes during recording. It depends._
+
+Longer answer: Software Counters mode `rr` when debugging a program will occationally need to fetch
+debugging information (this debugging information is stored in `~/.cache/debuginfod_client`). When
+it does that, an internet connection is required. When recording the program _again_, an internet
+connection will usually _not_ be required due to caching in `~/.cache/debuginfod_client`.
+
+During replay, debugging information would have already been fetched and stored in `~/.cache/debuginfod_client`
+so an internet connection would not be required.
+
+# Are there some special settings required to debug programs in `gdb` ?
+
+`rr replay -W` will start debugging the program in `gdb` with the ability to run the program in reverse as expected.
+
+In general it is a very useful to type:
+
+```gdb
+(gdb) set debuginfod enabled on
+```
+
+Equivalently, you can also add this line to your `~/.config/gdb/gdbinit`
+
+```
+set debuginfod enable on
+```
+
+This additional line is useful even when doing `rr` record/replay with HW performance counters.
+
+This line will allow `gdb` to automatically use debuginfod when you want to debug binaries / shared libraries provided by the system e.g. libc.so.
 
 # Isn't dynamic instrumentation slow and/or fragile ?
 _Or how I learned to love compiler plugins_ 
