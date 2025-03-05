@@ -44,6 +44,8 @@ Currently the following distributions are supported:
 
 Why so few ? In short the distribution needs *robust* [`debuginfod`](https://documentation.ubuntu.com/server/reference/debugging/about-debuginfod/index.html) support. See [here](#how-does-software-counters-mode-rr-work--why-does-it-require-debuginfod-) for more detailed information on why `debuginfod` is necessary.
 
+Additionally *only* x86-64 support is currently available. Support for aarch64 exists, but it has not been publicly released, see [below](/wiki#why-does-software-counters-mode-not-support-aarch64-)
+
 # Install Build Dependencies
  
 Note that this is slightly different from https://github.com/rr-debugger/rr/wiki/Building-And-Installing
