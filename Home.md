@@ -24,8 +24,8 @@ $ rr record <your-program>
 # ‼️ Possibly suffer from non-fully deterministic and/or high latency counters
 # ‼️ Abandon rr if you are in a cloud VM. Most cloud providers don't give
 #    access to CPU Hardware Performance counters
-
-# If the record went smoothly
+ 
+# :crossed_fingers: Fingers crossed that the CPU HW counters work well during replay
 $ rr replay
 ```
 
