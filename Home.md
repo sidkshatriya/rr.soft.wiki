@@ -1,10 +1,16 @@
 # `TL;DR` for Software Counters mode rr
 
-_Software Counters mode_ `rr`, is a modified version of the [rr](https://github.com/rr-debugger/rr.git) debugger that allows users to do record/replay style debugging without requiring Hardware Performance counters from your CPU ([upstream](https://github.com/rr-debugger/rr.git) `rr` requires access to CPU Hardware Performance counters to function).
+_Software Counters mode_ `rr`, is a modified version of the
+[rr](https://github.com/rr-debugger/rr.git) debugger that
+allows users to do record/replay style debugging _without_
+needing access to CPU Hardware Performance counters.
+[Upstream](https://github.com/rr-debugger/rr.git) `rr` requires access
+to CPU HW performance counters to function.
 
-This is a new feature provided to rr.
+This is a new feature provided to `rr`.
 
-Hardware Performance counters are usually not available in cloud VMs and containers. Removing this restriction allows rr to be used in many more scenarios.
+Access to CPU Hardware Performance counters is usually not permitted in cloud VMs and containers. 
+Removing this restriction allows `rr` to be used in many more scenarios.
 
 _Instead of traditionally invoking:_
 ```bash
