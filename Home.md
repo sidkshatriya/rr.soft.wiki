@@ -1,4 +1,4 @@
-# `TL;DR` for _Software Counters mode_ rr
+# TL;DR for _Software Counters mode_ rr
 
 _Software Counters mode_ `rr`, is a modified version of the
 [rr](https://github.com/rr-debugger/rr.git) debugger that
