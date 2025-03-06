@@ -37,7 +37,7 @@ $ rr record -W <your-program>
 
 # ⚠️ Must specify -W during replay also
 $ rr replay -W 
-# Profit !
+# Profit 😄 !
 ```
 
 See below for detailed information on how to build _Software Counters mode_ `rr`.
