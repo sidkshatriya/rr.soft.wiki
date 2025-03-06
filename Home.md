@@ -19,7 +19,9 @@ _Instead of traditionally invoking:_
 $ rr record <your-program>
 # ‼️ Invariably debug issues on why rr is complaining about not having access
 #    to hardware counters
-# ‼️ Alternatively suffer from unreliable/high latency counters
+# ‼️ On Zen CPUs need to disable hardware SpecLockMap optimization which requires root
+#    access on bare metal
+# ‼️ Possibly suffer from non-fully deterministic and/or high latency counters
 # ‼️ Abandon rr if you are in a cloud VM. Most cloud providers don't give
 #    access to CPU Hardware Performance counters
 
