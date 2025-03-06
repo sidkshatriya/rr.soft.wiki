@@ -88,7 +88,17 @@ Fedora provides great support for `debuginfod` out of the box. No specfic
 configuration or environment variables need to be set explicitly. However,
 if you're curious, see https://fedoraproject.org/wiki/Debuginfod for some
 fedora specific `debuginfod` information.
-  
+
+However, to make sure `debuginfod` will work fine, verify that:
+
+```bash
+$ env | grep DEBUGINFOD_
+DEBUGINFOD_IMA_CERT_PATH=/etc/keys/ima
+DEBUGINFOD_URLS=https://debuginfod.fedoraproject.org/
+```
+If you don't see these environment variables defined then you should define
+them manually. _Software Counters mode_ `rr` won't work properly without it.
+
 ## Ubuntu (Works on Oracular Oriole 24.10, Plucky Puffin 25.04)
 
 ```bash
