@@ -346,4 +346,5 @@ $ distrobox create --image fedora:41 --name fedora41
 ```
 
 ---
+Copyright (C) 2025 Sidharth Kshatriya
 This Wiki is made available under the MIT License
