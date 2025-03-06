@@ -331,5 +331,19 @@ Currently the following distributions are supported:
 
 Why so few ? In short the distribution needs *robust* [`debuginfod`](https://documentation.ubuntu.com/server/reference/debugging/about-debuginfod/index.html) support. See [here](#how-does-software-counters-mode-rr-work--why-does-it-require-debuginfod-) for more detailed information on why `debuginfod` is necessary.
 
+### Running Software Counters mode `rr` within a container
+
+Note that it is _not_ neccessary that to run the above distributions
+in a VM or on bare metal. You could simply run the distribution in a container
+using something like [podman](https://github.com/containers/podman) or 
+[distrobox](https://github.com/89luca89/distrobox).
+
+```bash
+$ distrobox enter fedora41
+$ distrobox create --image fedora:41 --name fedora41
+# Build Software Counters mode rr
+# Run it !
+```
+
 ---
 This Wiki is made available under the MIT License
