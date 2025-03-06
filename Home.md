@@ -1,4 +1,4 @@
-# `TL;DR` for Software Counters mode rr
+# `TL;DR` for _Software Counters mode_ rr
 
 _Software Counters mode_ `rr`, is a modified version of the
 [rr](https://github.com/rr-debugger/rr.git) debugger that
@@ -29,7 +29,7 @@ $ rr record <your-program>
 $ rr replay
 ```
 
-_With "Software counters mode" rr, you simply invoke:_
+_With _Software counters mode_ rr, you simply invoke:_
 ```bash
 # -W means Software Counters mode
 $ rr record -W <your-program>
@@ -40,7 +40,7 @@ $ rr replay -W
 # Profit !
 ```
 
-See below for detailed information on how to build **Software Counters mode** `rr`.
+See below for detailed information on how to build _Software Counters mode_ `rr`.
 
 # What Linux distributions are supported ?
 
@@ -53,7 +53,7 @@ Why so few ? In short the distribution needs *robust* [`debuginfod`](https://doc
 
 Additionally *only* x86-64 support is currently available. Support for aarch64 exists, but it has not been publicly released, see [below](https://github.com/sidkshatriya/rr.soft/wiki#why-does-software-counters-mode-not-support-aarch64-).
 
-### Running Software Counters mode `rr` within a container
+### Running _Software Counters mode_ `rr` within a container
 
 Note that it is _not_ neccessary that to run the above distributions
 in a VM or on bare metal. You could simply run the distribution in a container
