@@ -79,8 +79,8 @@ Also, Ubuntu and Debian requires setting a environment variable (see below).
 ```bash
 $ sudo dnf install cmake ninja-build g++ gcc clang rocksdb rocksdb-devel \
 bzip2-devel gflags gflags-devel snappy snappy-devel zlib zlib-devel lz4 lz4-devel \
-zstd libzstd-devel zydis zydis-devel zycore-c zycore-c-devel capnproto \
-capnproto-libs capnproto-devel gdb lldb python3-pexpect fd-find \
+zstd libzstd-devel zlib-ng-compat-devel zydis zydis-devel zycore-c zycore-c-devel \
+capnproto capnproto-libs capnproto-devel gdb lldb python3-pexpect fd-find \
 elfutils-debuginfod-client
 ```
 
