@@ -77,7 +77,7 @@ Also, Ubuntu and Debian requires setting a environment variable (see below).
 ## Fedora (Works on Fedora 40 & Fedora 41)
 
 ```bash
-$ sudo dnf install cmake ninja-build g++ gcc clang rocksdb rocksdb-devel \
+sudo dnf install cmake ninja-build g++ gcc clang llvm-devel rocksdb rocksdb-devel \
 bzip2-devel gflags gflags-devel snappy snappy-devel zlib zlib-devel lz4 lz4-devel \
 zstd libzstd-devel zlib-ng-compat-devel zydis zydis-devel zycore-c zycore-c-devel \
 capnproto capnproto-libs capnproto-devel gdb lldb python3-pexpect fd-find \
@@ -182,8 +182,6 @@ mode rr internally).
  
 ### Step 1a: Building the `clang` plugin (compulsory)
 ```bash
-$ sudo dnf install make cmake ninja-build clang llvm-devel
-
 $ cd rr.soft/compiler-plugins/SoftwareCountersClangPlugin
 
 # This will install libSoftwareCounters.so to ~/
