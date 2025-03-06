@@ -141,7 +141,7 @@ $ sudo apt update -y
 $ sudo apt upgrade -y
 $ sudo apt install cmake ninja-build clang gcc g++ librocksdb-dev gdb lldb \
 libzydis-dev pkg-config python3-pexpect capnproto libcapnp-dev \
-debuginfod fd-find
+debuginfod fd-find gcc-14-plugin-dev
 ```
 
 Invoke the following command in your shell as we need the following environment variable:
