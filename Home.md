@@ -9,8 +9,10 @@ to CPU HW performance counters to function.
 
 This is a new feature provided to `rr`.
 
-Access to CPU Hardware Performance counters is usually not permitted in cloud VMs and containers. 
-Removing this restriction allows `rr` to be used in many more scenarios.
+Access to CPU Hardware Performance counters is usually not permitted in cloud VMs and containers
+due to security reasons. Even if CPU HW Performance counters are available, sometimes they may be 
+unreliable, non-deterministic, broken or high latency. Removing this requirement allows `rr` 
+to be used in many more scenarios.
 
 _Instead of traditionally invoking:_
 ```bash
