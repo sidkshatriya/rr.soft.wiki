@@ -82,7 +82,7 @@ $ sudo dnf install cmake ninja-build g++ gcc clang llvm-devel rocksdb rocksdb-de
 bzip2-devel gflags gflags-devel snappy snappy-devel zlib zlib-devel lz4 lz4-devel \
 zstd libzstd-devel zlib-ng-compat-devel zydis zydis-devel zycore-c zycore-c-devel \
 capnproto capnproto-libs capnproto-devel gdb lldb python3-pexpect fd-find \
-elfutils-debuginfod-client
+elfutils-debuginfod-client gcc-plugin-devel
 ```
 
 Fedora provides great support for `debuginfod` out of the box. No specfic
