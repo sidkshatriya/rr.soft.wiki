@@ -22,10 +22,10 @@ $ rr record <your-program>
 # ‼️ On Zen CPUs need to disable hardware SpecLockMap optimization which requires root
 #    access on bare metal
 # ‼️ Possibly suffer from non-fully deterministic and/or high latency counters
-# ‼️ Abandon rr if you are in a cloud VM. Most cloud providers don't give
-#    access to CPU Hardware Performance counters
+# ‼️ Abandon rr if you are in a cloud VM or container. Most cloud providers or containers
+#   don't give access to CPU Hardware Performance counters
  
-# :crossed_fingers: Fingers crossed that the CPU HW counters work well during replay
+# 🤞 Fingers crossed that the CPU HW counters work well during replay
 $ rr replay
 ```
 
