@@ -117,11 +117,11 @@ $ export DEBUGINFOD_URLS="https://debuginfod.ubuntu.com"
 $ set -gx DEBUGINFOD_URLS "https://debuginfod.ubuntu.com"
 ```
 
-**It is important that this environment variable is defined when
-running with software counters otherwise record/replay wont work properly**
+> [!important]
+> This environment variable must defined when running with software counters otherwise record/replay wont work properly
 
-**It is best to add this to startup `config.fish` or `.bashrc` as this is a critical 
-environmental variable when using software counters.**
+> [!important]
+> It is best to add this to startup `config.fish` or `.bashrc` as this is a critical environmental variable when using software counters
 
 Note: Setting this environment variable is not necessary on Fedora
 
@@ -152,11 +152,11 @@ $ export DEBUGINFOD_URLS="https://debuginfod.debian.net"
 $ set -gx DEBUGINFOD_URLS "https://debuginfod.debian.net"
 ```
 
-**It is important that this environment variable is defined when
-running with software counters otherwise record/replay wont work properly**
+> [!important]
+> This environment variable must defined when running with software counters otherwise record/replay wont work properly
 
-**It is best to add this to startup config.fish or .bashrc as this is a critical 
-environmental variable when using software counters.**
+> [!important]
+> It is best to add this to startup `config.fish` or `.bashrc` as this is a critical environmental variable when using software counters
 
 See https://wiki.debian.org/Debuginfod for more information.
 
