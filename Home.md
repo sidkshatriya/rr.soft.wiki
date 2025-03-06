@@ -77,8 +77,8 @@ Also, Ubuntu and Debian requires setting a environment variable (see below).
 ## Fedora (Works on Fedora 40 & Fedora 41)
 
 ```bash
-sudo dnf upgrade -y
-sudo dnf install cmake ninja-build g++ gcc clang llvm-devel rocksdb rocksdb-devel \
+$ sudo dnf upgrade -y
+$ sudo dnf install cmake ninja-build g++ gcc clang llvm-devel rocksdb rocksdb-devel \
 bzip2-devel gflags gflags-devel snappy snappy-devel zlib zlib-devel lz4 lz4-devel \
 zstd libzstd-devel zlib-ng-compat-devel zydis zydis-devel zycore-c zycore-c-devel \
 capnproto capnproto-libs capnproto-devel gdb lldb python3-pexpect fd-find \
@@ -103,9 +103,9 @@ them manually. _Software Counters mode_ `rr` won't work properly without it.
 ## Ubuntu (Works on Oracular Oriole 24.10, Plucky Puffin 25.04)
 
 ```bash
-sudo apt update -y
-sudo apt upgrade -y
-sudo apt install cmake ninja-build gcc g++ clang librocksdb-dev gdb lldb libzydis-dev \
+$ sudo apt update -y
+$ sudo apt upgrade -y
+$ sudo apt install cmake ninja-build gcc g++ clang librocksdb-dev gdb lldb libzydis-dev \
 pkg-config python3-pexpect capnproto libcapnp-dev debuginfod fd-find gcc-14-plugin-dev g++
 ```
 
@@ -137,9 +137,9 @@ $ debuginfod-find -v debuginfo /usr/bin/ls
 ## Debian (Works on Debian Unstable)
 
 ```bash
-sudo apt update -y
-sudo apt upgrade -y
-sudo apt install cmake ninja-build clang gcc g++ librocksdb-dev gdb lldb libzydis-dev \
+$ sudo apt update -y
+$ sudo apt upgrade -y
+$ sudo apt install cmake ninja-build clang gcc g++ librocksdb-dev gdb lldb libzydis-dev \
 pkg-config python3-pexpect capnproto libcapnp-dev debuginfod fd-find
 ```
 
@@ -322,9 +322,12 @@ clang 18/19.
 
 ```bash
 # Please note that it is NOT compulsory to do compile with the plugin, the fallback is dynamic instrumentation
-$ g++ -o hello -fplugin=~/libSoftwareCountersGcc.so hello.cpp
-# Alternatively:
-$ clang -o hello -fpass-plugin=~/libSoftwareCounters.so hello.cpp
+
+# GCC plugin will work with gcc and g++
+$ g++ -g -O2 -o hello -fplugin=~/libSoftwareCountersGcc.so hello.cpp
+
+# Clang plugin will work with clang and clang++
+$ clang++ -g -O2 -o hello -fpass-plugin=~/libSoftwareCounters.so hello.cpp
 
 # Due to static instrumentation, software counters record/replay can be faster and more robust
 $ rr record -W ./hello
