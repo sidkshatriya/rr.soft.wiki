@@ -31,11 +31,7 @@ $ rr replay -W
 
 See below for detailed information on how to build **Software Counters mode** `rr`.
 
-# Introduction
-
-First go ahead and install the [Dependencies](#install-build-dependencies).
-
-Software counters mode `rr` has slightly different package dependencies compared to upstream `rr`.
+# What Linux distributions are supported ?
 
 Currently the following distributions are supported:
 - Fedora 40, 41
@@ -45,6 +41,20 @@ Currently the following distributions are supported:
 Why so few ? In short the distribution needs *robust* [`debuginfod`](https://documentation.ubuntu.com/server/reference/debugging/about-debuginfod/index.html) support. See [here](#how-does-software-counters-mode-rr-work--why-does-it-require-debuginfod-) for more detailed information on why `debuginfod` is necessary.
 
 Additionally *only* x86-64 support is currently available. Support for aarch64 exists, but it has not been publicly released, see [below](https://github.com/sidkshatriya/rr.soft/wiki#why-does-software-counters-mode-not-support-aarch64-).
+
+### Running Software Counters mode `rr` within a container
+
+Note that it is _not_ neccessary that to run the above distributions
+in a VM or on bare metal. You could simply run the distribution in a container
+using something like [podman](https://github.com/containers/podman) or 
+[distrobox](https://github.com/89luca89/distrobox).
+
+```bash
+$ distrobox enter fedora41
+$ distrobox create --image fedora:41 --name fedora41
+# Build Software Counters mode rr
+# Run it !
+```
 
 # Install Build Dependencies
  
@@ -322,29 +332,7 @@ The current objective is to get people to get playing with this feature and see 
 
 Support for aarch64 exists, but it has not been publicly released. Watch this space !
 
-# What Linux distributions are supported ?
-
-Currently the following distributions are supported:
-- Fedora 40, 41
-- Ubuntu 24.10, 24.10
-- Debian Unstable
-
-Why so few ? In short the distribution needs *robust* [`debuginfod`](https://documentation.ubuntu.com/server/reference/debugging/about-debuginfod/index.html) support. See [here](#how-does-software-counters-mode-rr-work--why-does-it-require-debuginfod-) for more detailed information on why `debuginfod` is necessary.
-
-### Running Software Counters mode `rr` within a container
-
-Note that it is _not_ neccessary that to run the above distributions
-in a VM or on bare metal. You could simply run the distribution in a container
-using something like [podman](https://github.com/containers/podman) or 
-[distrobox](https://github.com/89luca89/distrobox).
-
-```bash
-$ distrobox enter fedora41
-$ distrobox create --image fedora:41 --name fedora41
-# Build Software Counters mode rr
-# Run it !
-```
-
 ---
 Copyright (C) 2025 Sidharth Kshatriya
+
 This Wiki is made available under the MIT License
