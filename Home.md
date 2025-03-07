@@ -50,14 +50,16 @@ Continue reading for detailed information on how to build _Software Counters mod
 ## [Optional] Additional knobs
 
 By default, there are various strategies to do dynamic instrumentation and they have their tradeoffs. Some dynamic
-instrumentation approaches make record/replay more robust but slower. Others faster but more fragile. By default,
-`rr record -W` will automatically choose a good default strategy and you should not have to worry more. 
+instrumentation approaches make record/replay more robust but slower. Others faster but then more fragile. 
 
-However, if you're encountering errors during record/replay you can try to the following:
+By default, `rr record -W` will automatically choose a good default strategy and you should not have to worry about this. 
+
+However, if you're encountering errors during record/replay you can try to the following and see if it fixes problems:
 
 ```bash
 $ rr record -W --scs=never-jii <your-program>
-# The scs flags is only relevant during recording
+
+# The --scs flag is only relevant during recording. Omit it for replay.
 $ rr replay -W 
 ```
 
