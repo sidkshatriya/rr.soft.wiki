@@ -371,20 +371,20 @@ compiler plugins are only available for `gcc` and `clang`.
 
 ## Compiler Plugin usage example
 
-There are two versions of the compiler plugin `libSoftwareCountersGcc.so` for gcc 13/14 and `libSoftwareCounters.so` for
-clang 18/19/20.
+There are two versions of the compiler plugin `libSoftwareCountersGcc.so` for gcc 13/14 
+and `libSoftwareCounters.so` for clang 18/19/20.
 
 ```bash
 # Please note that it is NOT compulsory to do statically instrument with the plugin !
 # The fallback is dynamic instrumentation
 
 # GCC plugin will work with gcc and g++
-# Assume the plugin is stored in ~/ for the purposes of this example
-$ g++ -g -O2 -o hello -fplugin=~/libSoftwareCountersGcc.so hello.cpp
+# Assume the plugin is stored in $HOME for the purposes of this example
+$ g++ -g -O2 -o hello -fplugin=$HOME/libSoftwareCountersGcc.so hello.cpp
 
 # Clang plugin will work with clang and clang++
-# Assume the plugin is stored in ~/ for the purposes of this example
-$ clang++ -g -O2 -o hello -fpass-plugin=~/libSoftwareCounters.so hello.cpp
+# Assume the plugin is stored in $HOME for the purposes of this example
+$ clang++ -g -O2 -o hello -fpass-plugin=$HOME/libSoftwareCounters.so hello.cpp
 
 # Due to static instrumentation, software counters record/replay can be faster and more robust
 $ rr record -W ./hello
