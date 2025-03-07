@@ -45,8 +45,26 @@ $ rr replay -W
 > In other words, the functionality of running _with_ HW performance counters is still available should you need it.
 > Simply omit the `-W` flag when invoking `rr` !
 
-
 Continue reading for detailed information on how to build _Software Counters mode_ `rr` on your machine.
+
+## [Optional] Additional knobs
+
+By default, there are various strategies to do dynamic instrumentation and they have their tradeoffs. Some dynamic
+instrumentation approaches make record/replay more robust but slower. Others faster but more fragile. By default,
+`rr record -W` will automatically choose a good default strategy and you should not have to worry more. 
+
+However, if you're encountering errors during record/replay you can try to the following:
+
+```bash
+$ rr record -W --scs=never-jii <your-program>
+# The scs flags is only relevant during recording
+$ rr replay -W 
+```
+
+Here `--scs` means "Software Counting Strategy". `never-jii` is a instrumentation strategy that does
+more things upfront and less things "just in time" (hence the awkward "jii" moniker).
+
+_TODO: Document the various strategies in more detail_
 
 # What Linux distributions are supported ?
 
