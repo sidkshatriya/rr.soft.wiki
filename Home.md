@@ -57,7 +57,11 @@ By default, `rr record -W` will automatically choose a good default strategy and
 However, if you're encountering errors during record/replay you can try to the following and see if it fixes problems:
 
 ```bash
+# Most thorough instrumentation strategy
 $ rr record -W --scs=never-jii <your-program>
+
+# Most minimalistic instrumentation strategy. Use only when you want raw speed
+$ rr record -W --scs=minimal <your-program>
 
 # The --scs flag is only relevant during recording. Omit it for replay.
 $ rr replay -W 
