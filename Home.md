@@ -198,7 +198,7 @@ mode rr internally).
 $ cd rr.soft/compiler-plugins/SoftwareCountersClangPlugin
 
 # This will build and install libSoftwareCounters.so to ~/
-$ make hinstall
+$ make install INSTALL_PATH=~/
 ```
 
 ### Step 1b: Building the `gcc` plugin (optional)
@@ -206,7 +206,7 @@ $ make hinstall
 $ cd rr.soft/compiler-plugins/SoftwareCountersGccPlugin
 
 # This will build and install libSoftwareCountersGcc.so to ~/
-$ make hinstall
+$ make install INSTALL_PATH=~/
 ```
 
 ## Step 2: Build and install Software Counters mode rr
@@ -218,18 +218,30 @@ It is critical to build rr in Release mode for good performance.
 $ cd rr.soft
 $ mkdir build
 $ cd build
+
 # Make sure ~/.local/bin is in your PATH environment variable
 # ‼️ It is critical to build rr in Release mode for good performance
-$ cmake .. -GNinja -DCMAKE_INSTALL_PREFIX=~/.local -DCMAKE_BUILD_TYPE=Release
+# Assuming the Software Counters Plugin is `~/libSoftwareCounters.so`
+$ cmake .. -GNinja -DCMAKE_INSTALL_PREFIX=~/.local -DCMAKE_BUILD_TYPE=Release \
+  -DSOFTWARE_COUNTERS_PLUGIN=~/libSoftwareCounters.so
 $ ninja install -j
 
 # Test that record/replay works !
-# Make sure DEBUGINFO_URLS environment variable is defined
+# ⚠️ Make sure DEBUGINFO_URLS environment variable is defined
 # Make sure your network connection is available so that debuginfo can be fetch from
 # distribution servers
 $ rr record -W -- ls
-$ rr replay -a
+
+# ⚠️ Must specify -W during replay also
+$ rr replay -W
+
+# if you don't want gdb to launch
+# rr replay -W -a
 ```
+
+> [!important]
+> It is critical to build with `-DCMAKE_BUILD_TYPE=Release` for good performance in _Software Counters mode_.
+> Otherwise dynamic instrumentation can become too slow.  
 
 ## Step 3: [Optional] Run the test suite to make sure everything works
 ```bash
