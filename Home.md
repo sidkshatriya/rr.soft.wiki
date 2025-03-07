@@ -177,10 +177,11 @@ See https://wiki.debian.org/Debuginfod for more information.
 After you have installed the build dependencies for your particular distribution, we can build and install
 Software Counters mode `rr`.
 
-## Step 0: Clone the repository
+## Step 0: Clone the repository and checkout `software-counters-mode` branch
 
 ```
 $ git clone https://github.com/sidkshatriya/rr.soft
+$ git checkout software-counters-mode
 ```
 
 ## Step 1: Build a compiler plugin
