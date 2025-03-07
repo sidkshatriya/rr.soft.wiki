@@ -247,7 +247,16 @@ $ rr replay -W
 ## Step 3: [Optional] Run the test suite to make sure everything works
 ```bash
 # Use higher levels of parallelization if you have more spare CPUs
+# Assuming you are currently in the rr.soft/build directory
+# This runs the test suite WITHOUT hardware performance counters
 $ ctest -j 4
+
+# If your machine gives you access to HW performance counters AND want to run 
+# the test suite WITH hardware performance counters enabled
+$ TEST_HARDWARE_PMU=1 ctest -j 4
+# BTW you usually don't want to run the test suite with TEST_HARDWARE_PMU=1 
+# unless you are are developer and want to compare how a test is doing with 
+# HW performance counters enabled/disabled
 ```
 
 Please note that fresh builds can sometimes take ~10s (depending on your internet connection) for the `ctest` to start showing output as debugging information is fetched and processed. Subsequent `ctest` runs will not have this delay.
