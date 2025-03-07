@@ -342,7 +342,8 @@ There are two versions of the compiler plugin `libSoftwareCountersGcc.so` for gc
 clang 18/19/20.
 
 ```bash
-# Please note that it is NOT compulsory to do compile with the plugin, the fallback is dynamic instrumentation
+# Please note that it is NOT compulsory to do statically instrument with the plugin !
+# The fallback is dynamic instrumentation
 
 # GCC plugin will work with gcc and g++
 # Assume the plugin is stored in ~/ for the purposes of this example
