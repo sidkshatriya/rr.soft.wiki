@@ -40,7 +40,13 @@ $ rr replay -W
 # Profit 😄 !
 ```
 
-See below for detailed information on how to build _Software Counters mode_ `rr`.
+> [!important]
+> The _Software Counters mode_ `rr` executable is capable of running both _with_ and _without_ access to HW performance counters.
+> In other words, the functionality of running _with_ HW performance counters is still available should you need it.
+> Simply omit the `-W` flag when invoking `rr` !
+
+
+Continue reading for detailed information on how to build _Software Counters mode_ `rr` on your machine.
 
 # What Linux distributions are supported ?
 
