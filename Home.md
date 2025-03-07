@@ -46,7 +46,7 @@ See below for detailed information on how to build _Software Counters mode_ `rr`
 
 Currently the following distributions are supported:
 - Fedora 40, 41
-- Ubuntu 24.10, 24.10
+- Ubuntu 24.10
 - Debian Unstable
 
 Why so few ? In short the distribution needs *robust* [`debuginfod`](https://documentation.ubuntu.com/server/reference/debugging/about-debuginfod/index.html) support. See [here](#how-does-software-counters-mode-rr-work--why-does-it-require-debuginfod-) for more detailed information on why `debuginfod` is necessary.
@@ -100,7 +100,7 @@ DEBUGINFOD_URLS=https://debuginfod.fedoraproject.org/
 If you don't see these environment variables defined then you should define
 them manually. _Software Counters mode_ `rr` won't work properly without it.
 
-## Ubuntu (Works on Oracular Oriole 24.10, Plucky Puffin 25.04)
+## Ubuntu (Works on Oracular Oriole 24.10)
 
 ```bash
 $ sudo apt update -y
@@ -127,12 +127,13 @@ Note: Setting this environment variable is not necessary on Fedora
 
 See https://ubuntu.com/server/docs/about-debuginfod for more details
 
-### Issues for older Ubuntu releases only
+### Issues for other Ubuntu releases
 
 - Ubuntu `24.04` is not supported as the following command (for example) fails:
 ```bash
 $ debuginfod-find -v debuginfo /usr/bin/ls
 ```
+- Strangely Plucky Puffin `25.04` seems to have problems with the above command also. This could be a regression as `24.10` works well
 
 ## Debian (Works on Debian Unstable)
 
