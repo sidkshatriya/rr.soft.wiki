@@ -264,6 +264,16 @@ $ rr replay -W
 # rr replay -W -a
 ```
 
+The above instructions build _Software Counters mode_ rr with `clang` and `clang++` which is recommended. 
+To build with `gcc` and `g++` instead, substitute the above `cmake` command with the following command (everything else
+remains the same):
+
+```
+# Assuming the GCC Software Counters Plugin is `~/libSoftwareCountersGcc.so`
+$ cmake .. -GNinja -DCMAKE_INSTALL_PREFIX=~/.local -DCMAKE_BUILD_TYPE=Release \
+  -DSOFTWARE_COUNTERS_PLUGIN=~/libSoftwareCountersGcc.so -DCMAKE_C_COMPILER=gcc -DCMAKE_CXX_COMPILER=g++
+```
+
 > [!important]
 > It is critical to build with `-DCMAKE_BUILD_TYPE=Release` for good performance in _Software Counters mode_.
 > Otherwise dynamic instrumentation can become too slow.  
