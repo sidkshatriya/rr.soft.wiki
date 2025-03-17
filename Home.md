@@ -285,6 +285,11 @@ $ cmake .. -GNinja -DCMAKE_INSTALL_PREFIX=~/.local -DCMAKE_BUILD_TYPE=Release \
 # - Assuming you are currently in the rr.soft/build directory
 $ ctest -j 4
 
+# This runs the test suite WITHOUT hardware performance counters also,
+# but it uses a more thorough and potentially slower approach to dynamic instrumentation
+# You should see LESS test failures when invoking like this
+$ SOFTWARE_COUNTING_STRATEGY='never-jii' ctest -j 4
+
 # If your machine gives you access to HW performance counters AND you 
 # want to run  the test suite WITH hardware performance counters enabled
 $ TEST_HARDWARE_PMU=1 ctest -j 4
