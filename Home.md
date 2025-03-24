@@ -129,7 +129,7 @@ If you don't see these environment variables defined then you should define
 them manually. _Software Counters mode_ `rr` won't work properly without it.
 
 > [!important]
-> These instructions may not always be most appropriate or upto date. Please refer to https://fedoraproject.org/wiki/Debuginfod to ensure you've got the appropriate/recommended configuration for your system.
+> These `debuginfod` instructions may not always be most appropriate or upto date. Please refer to https://fedoraproject.org/wiki/Debuginfod to ensure you've got the appropriate/recommended configuration for your system.
 
 ## Ubuntu (Works on Oracular Oriole 24.10)
 
@@ -154,7 +154,7 @@ $ set -gx DEBUGINFOD_URLS "https://debuginfod.ubuntu.com"
 It is best to add this to startup `config.fish` or `.bashrc` as this is a critical environmental variable when using software counters. (Setting this environment variable is usually not necessary on Fedora)
 
 > [!important]
-> These instructions may not always be most appropriate or upto date. Please refer to https://ubuntu.com/server/docs/about-debuginfod to ensure you've got the appropriate/recommended configuration for your system.
+> These `debuginfod` instructions may not always be most appropriate or upto date. Please refer to https://ubuntu.com/server/docs/about-debuginfod to ensure you've got the appropriate/recommended configuration for your system.
 
 ### Issues for other Ubuntu releases
 
@@ -188,7 +188,7 @@ $ set -gx DEBUGINFOD_URLS "https://debuginfod.debian.net"
 It is best to add this to startup `config.fish` or `.bashrc` as this is a critical environmental variable when using software counters.
 
 > [!important]
-> These instructions may not always be most appropriate or upto date. Please refer to https://wiki.debian.org/Debuginfod to ensure you've got the appropriate/recommended configuration for your system.
+> These `debuginfod` instructions may not always be most appropriate or upto date. Please refer to https://wiki.debian.org/Debuginfod to ensure you've got the appropriate/recommended configuration for your system.
 
 ### Issues for older Debian releases only
 
