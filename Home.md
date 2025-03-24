@@ -116,9 +116,7 @@ elfutils-debuginfod-client gcc-plugin-devel
 ```
 
 Fedora provides great support for `debuginfod` out of the box. No specfic
-configuration or environment variables need to be set explicitly. However,
-if you're curious, see https://fedoraproject.org/wiki/Debuginfod for some
-fedora specific `debuginfod` information.
+configuration or environment variables need to be set explicitly.
 
 However, to make sure `debuginfod` will work fine, verify that:
 
@@ -129,6 +127,9 @@ DEBUGINFOD_URLS=https://debuginfod.fedoraproject.org/
 ```
 If you don't see these environment variables defined then you should define
 them manually. _Software Counters mode_ `rr` won't work properly without it.
+
+> [!important]
+> These instructions may not always be most appropriate or upto date. Please refer to https://fedoraproject.org/wiki/Debuginfod to ensure you've got the appropriate/recommended configuration for your system.
 
 ## Ubuntu (Works on Oracular Oriole 24.10)
 
@@ -148,14 +149,12 @@ $ set -gx DEBUGINFOD_URLS "https://debuginfod.ubuntu.com"
 ```
 
 > [!important]
-> This environment variable must defined when running with software counters otherwise record/replay wont work properly
+> This environment variable must defined when running with software counters otherwise record/replay wont work properly.
+
+It is best to add this to startup `config.fish` or `.bashrc` as this is a critical environmental variable when using software counters. (Setting this environment variable is usually not necessary on Fedora)
 
 > [!important]
-> It is best to add this to startup `config.fish` or `.bashrc` as this is a critical environmental variable when using software counters
-
-Note: Setting this environment variable is not necessary on Fedora
-
-See https://ubuntu.com/server/docs/about-debuginfod for more details
+> These instructions may not always be most appropriate or upto date. Please refer to https://ubuntu.com/server/docs/about-debuginfod to ensure you've got the appropriate/recommended configuration for your system.
 
 ### Issues for other Ubuntu releases
 
@@ -186,10 +185,10 @@ $ set -gx DEBUGINFOD_URLS "https://debuginfod.debian.net"
 > [!important]
 > This environment variable must defined when running with software counters otherwise record/replay wont work properly
 
-> [!important]
-> It is best to add this to startup `config.fish` or `.bashrc` as this is a critical environmental variable when using software counters
+It is best to add this to startup `config.fish` or `.bashrc` as this is a critical environmental variable when using software counters.
 
-See https://wiki.debian.org/Debuginfod for more information.
+> [!important]
+> These instructions may not always be most appropriate or upto date. Please refer to https://wiki.debian.org/Debuginfod to ensure you've got the appropriate/recommended configuration for your system.
 
 ### Issues for older Debian releases only
 
