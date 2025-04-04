@@ -81,7 +81,7 @@ Currently the following distributions are supported:
 
 Why so few ? In short the distribution needs *robust* [`debuginfod`](https://documentation.ubuntu.com/server/reference/debugging/about-debuginfod/index.html) support. See [here](#how-does-software-counters-mode-rr-work--why-does-it-require-debuginfod-) for more detailed information on why `debuginfod` is necessary.
 
-Additionally *only* x86-64 support is currently available. Support for aarch64 exists, but it has not been publicly released, see [below](https://github.com/sidkshatriya/rr.soft/wiki#why-does-software-counters-mode-not-support-aarch64-).
+aarch64 and x86-64 is supported for software counters record/replay.
 
 ### Running _Software Counters mode_ `rr` within a container
 
@@ -423,10 +423,6 @@ want dynamic/static instrumentation in their codebase or wish to continue keepin
 counters based.
 
 The current objective is to get people to get playing with this feature and see how it goes from there !
-
-# Why does Software Counters mode not support aarch64 ?
-
-Support for aarch64 exists, but it has not been publicly released. Watch this space !
 
 ---
 Copyright (C) 2025 Sidharth Kshatriya
