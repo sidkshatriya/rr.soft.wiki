@@ -104,7 +104,7 @@ because of additional packages needed when doing record/replay with software cou
 
 Also, Ubuntu and Debian requires setting a environment variable (see below).
 
-## Fedora (Works on Fedora 40 & Fedora 41)
+## Fedora (Works on Fedora 40, 41 and 42)
 
 ```bash
 $ sudo dnf upgrade -y
