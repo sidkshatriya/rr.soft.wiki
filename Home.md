@@ -140,7 +140,13 @@ $ sudo apt install cmake ninja-build gcc g++ clang librocksdb-dev gdb lldb libzy
 pkg-config python3-pexpect capnproto libcapnp-dev debuginfod fd-find gcc-14-plugin-dev g++
 ```
 
-Invoke the following command in your shell as we need the following environment variable:
+Check if the following environment variable is defined like so:
+```bash
+$ env | grep DEBUGINFOD_URLS
+DEBUGINFOD_URLS=https://debuginfod.ubuntu.com
+```
+
+If not, invoke the following command in your shell as we need the following environment variable:
 ```bash
 # if using bash
 $ export DEBUGINFOD_URLS="https://debuginfod.ubuntu.com"
@@ -151,7 +157,7 @@ $ set -gx DEBUGINFOD_URLS "https://debuginfod.ubuntu.com"
 > [!important]
 > This environment variable must defined when running with software counters otherwise record/replay wont work properly.
 
-It is best to add this to startup `config.fish` or `.bashrc` as this is a critical environmental variable when using software counters. (Setting this environment variable is usually not necessary on Fedora)
+If the environment variable is not already defined, it is best to add this to startup `config.fish` or `.bashrc` as this is a critical environmental variable when using _Software Counters mode_ rr.
 
 > [!important]
 > These `debuginfod` instructions may not always be most appropriate or upto date. Please refer to https://ubuntu.com/server/docs/about-debuginfod to ensure you've got the appropriate/recommended configuration for your system.
