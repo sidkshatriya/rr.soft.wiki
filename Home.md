@@ -75,7 +75,7 @@ _TODO: Document the various strategies in more detail_
 # What Linux distributions are supported ?
 
 Currently the following distributions are supported:
-- Fedora 40, 41
+- Fedora 40, 41, 42 [Fedora is tested with _Software Counters mode_ rr the most so is the recommended distro]
 - Ubuntu 24.10
 - Debian Unstable
 
