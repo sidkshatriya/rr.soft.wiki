@@ -105,7 +105,7 @@ $ distrobox create --image fedora:42 --name fedora42
 Note that this is slightly different from https://github.com/rr-debugger/rr/wiki/Building-And-Installing
 because of additional packages needed when doing record/replay with software counters. 
 
-## Fedora (Works on Fedora 40, 41 and 42)
+## Fedora (Tested on Fedora 40, 41 and 42)
 
 ```bash
 $ sudo dnf upgrade -y
@@ -125,7 +125,7 @@ $ sudo apt install cmake ninja-build gcc g++ clang librocksdb-dev gdb lldb libzy
 pkg-config python3-pexpect capnproto libcapnp-dev fd-find gcc-14-plugin-dev g++
 ```
 
-## Debian (Works on Debian Unstable)
+## Debian (Tested on Debian Unstable)
 
 ```bash
 $ sudo apt update -y
