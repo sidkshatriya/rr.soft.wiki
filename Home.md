@@ -72,7 +72,7 @@ more things upfront and less things "just in time" (hence the awkward "jii" moni
 
 _TODO: Document the various strategies in more detail_
 
-# What Linux distributions are supported ?
+# What Linux distributions work with `rr.soft` ?
 
 Currently the following distributions have been tested:
 - Fedora 40, 41, 42 [Fedora is tested with _Software Counters mode_ rr the most thoroughly so is the recommended distro]
@@ -83,8 +83,8 @@ Other distributions should work too !
 
 aarch64 and x86-64 is supported for software counters record/replay.
 
-If you are using aarch64, use distributions with Linux kernel >= 6.12
-for best results.
+_If you are using aarch64, use distributions with Linux kernel version >= 6.12
+for best results._
 
 ### Running _Software Counters mode_ `rr` within a container
 
