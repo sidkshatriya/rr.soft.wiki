@@ -74,14 +74,17 @@ _TODO: Document the various strategies in more detail_
 
 # What Linux distributions are supported ?
 
-Currently the following distributions are supported:
-- Fedora 40, 41, 42 [Fedora is tested with _Software Counters mode_ rr the most so is the recommended distro]
-- Ubuntu 24.10
+Currently the following distributions have been tested:
+- Fedora 40, 41, 42 [Fedora is tested with _Software Counters mode_ rr the most thoroughly so is the recommended distro]
+- Ubuntu 24.10, 25.04
 - Debian Unstable
 
-Why so few ? In short the distribution needs *robust* [`debuginfod`](https://documentation.ubuntu.com/server/reference/debugging/about-debuginfod/index.html) support. See [here](#how-does-software-counters-mode-rr-work--why-does-it-require-debuginfod-) for more detailed information on why `debuginfod` is necessary.
+Other distributions should work too !
 
 aarch64 and x86-64 is supported for software counters record/replay.
+
+If you are using aarch64, use distributions with Linux kernel >= 6.12
+for best results.
 
 ### Running _Software Counters mode_ `rr` within a container
 
@@ -92,7 +95,7 @@ using something like [podman](https://github.com/containers/podman) or
 
 ```bash
 $ distrobox enter fedora41
-$ distrobox create --image fedora:41 --name fedora41
+$ distrobox create --image fedora:42 --name fedora42
 # Build Software Counters mode rr
 # Run it !
 ```
@@ -102,8 +105,6 @@ $ distrobox create --image fedora:41 --name fedora41
 Note that this is slightly different from https://github.com/rr-debugger/rr/wiki/Building-And-Installing
 because of additional packages needed when doing record/replay with software counters. 
 
-Also, Ubuntu and Debian requires setting a environment variable (see below).
-
 ## Fedora (Works on Fedora 40, 41 and 42)
 
 ```bash
@@ -112,63 +113,17 @@ $ sudo dnf install cmake ninja-build g++ gcc clang llvm-devel rocksdb rocksdb-de
 bzip2-devel gflags gflags-devel snappy snappy-devel zlib zlib-devel lz4 lz4-devel \
 zstd libzstd-devel zlib-ng-compat-devel zydis zydis-devel zycore-c zycore-c-devel \
 capnproto capnproto-libs capnproto-devel gdb lldb python3-pexpect fd-find \
-elfutils-debuginfod-client gcc-plugin-devel
+gcc-plugin-devel
 ```
 
-Fedora provides great support for `debuginfod` out of the box. No specfic
-configuration or environment variables need to be set explicitly.
-
-However, to make sure `debuginfod` will work fine, verify that:
-
-```bash
-$ env | grep DEBUGINFOD_
-DEBUGINFOD_IMA_CERT_PATH=/etc/keys/ima
-DEBUGINFOD_URLS=https://debuginfod.fedoraproject.org/
-```
-If you don't see these environment variables defined then you should define
-them manually. _Software Counters mode_ `rr` won't work properly without it.
-
-> [!important]
-> These `debuginfod` instructions may not always be most appropriate or upto date. Please refer to https://fedoraproject.org/wiki/Debuginfod to ensure you've got the appropriate/recommended configuration for your system.
-
-## Ubuntu (Works on Oracular Oriole 24.10)
+## Ubuntu (Tested on 24.10 and 25.04)
 
 ```bash
 $ sudo apt update -y
 $ sudo apt upgrade -y
 $ sudo apt install cmake ninja-build gcc g++ clang librocksdb-dev gdb lldb libzydis-dev \
-pkg-config python3-pexpect capnproto libcapnp-dev debuginfod fd-find gcc-14-plugin-dev g++
+pkg-config python3-pexpect capnproto libcapnp-dev fd-find gcc-14-plugin-dev g++
 ```
-
-Check if the following environment variable is defined like so:
-```bash
-$ env | grep DEBUGINFOD_URLS
-DEBUGINFOD_URLS=https://debuginfod.ubuntu.com
-```
-
-If not, invoke the following command in your shell as we need the following environment variable:
-```bash
-# if using bash
-$ export DEBUGINFOD_URLS="https://debuginfod.ubuntu.com"
-# if using fish
-$ set -gx DEBUGINFOD_URLS "https://debuginfod.ubuntu.com"
-```
-
-> [!important]
-> This environment variable must defined when running with software counters otherwise record/replay wont work properly.
-
-If the environment variable is not already defined, it is best to add this to startup `config.fish` or `.bashrc` as this is a critical environmental variable when using _Software Counters mode_ rr.
-
-> [!important]
-> These `debuginfod` instructions may not always be most appropriate or upto date. Please refer to https://ubuntu.com/server/docs/about-debuginfod to ensure you've got the appropriate/recommended configuration for your system.
-
-### Issues for other Ubuntu releases
-
-- Ubuntu `24.04` is not supported as the following command (for example) fails:
-```bash
-$ debuginfod-find -v debuginfo /usr/bin/ls
-```
-- Strangely Plucky Puffin `25.04` seems to have problems with the above command also. This could be a regression as `24.10` works well
 
 ## Debian (Works on Debian Unstable)
 
@@ -177,29 +132,8 @@ $ sudo apt update -y
 $ sudo apt upgrade -y
 $ sudo apt install cmake ninja-build clang gcc g++ librocksdb-dev gdb lldb \
 libzydis-dev pkg-config python3-pexpect capnproto libcapnp-dev \
-debuginfod fd-find gcc-14-plugin-dev
+fd-find gcc-14-plugin-dev
 ```
-
-Invoke the following command in your shell as we need the following environment variable:
-```bash
-# if using bash
-$ export DEBUGINFOD_URLS="https://debuginfod.debian.net"
-# if using fish
-$ set -gx DEBUGINFOD_URLS "https://debuginfod.debian.net"
-```
-
-> [!important]
-> This environment variable must defined when running with software counters otherwise record/replay wont work properly
-
-It is best to add this to startup `config.fish` or `.bashrc` as this is a critical environmental variable when using software counters.
-
-> [!important]
-> These `debuginfod` instructions may not always be most appropriate or upto date. Please refer to https://wiki.debian.org/Debuginfod to ensure you've got the appropriate/recommended configuration for your system.
-
-### Issues for older Debian releases only
-
-- Compile of the `clang` plugin does not work on Debian bookworm is using an old version of llvm i.e. llvm 14
-- Compile of the `gcc` plugin fails on `gcc-12`
 
 # Building & Installing
 
@@ -257,9 +191,6 @@ $ cmake .. -GNinja -DCMAKE_INSTALL_PREFIX=~/.local -DCMAKE_BUILD_TYPE=Release \
 $ ninja install -j
 
 # Test that record/replay works !
-# ⚠️ Make sure DEBUGINFO_URLS environment variable is defined
-# Make sure your network connection is available so that debuginfo can be fetch from
-# distribution servers
 $ rr record -W -- ls
 
 # ⚠️ Must specify -W during replay also
@@ -307,19 +238,10 @@ Please note that fresh builds can sometimes take ~10s (depending on your interne
 
 Running the test suite should take some time. You should see a few failures but otherwise 98% or 99% of the tests should pass
 
-# How does Software Counters mode `rr` work ? Why does it require `debuginfod` ?
+# How does Software Counters mode `rr` work ?
 
 CPU HW performance counters help measure the exact "progress" of a program being recorded. The progress is measured as e.g. "Number of conditional branches executed since thread start." This "progress" is commonly called "ticks". These "ticks" are critical for exact program replay and/or reverse debugging. When running rr in Software Counters mode,
 rr doesn't ask the Linux kernel for "ticks". But some deterministic measure of "ticks" is required. So Software Counters mode `rr` dynamically inserts code that performs the incrementing of program progress. This happens at selected conditional jumps in the program. An unconditional jump instruction (`jmp`) overwrites the conditional jump instruction to jump to a dynamically allocated code stub that performs the increment of the current "ticks" and then performs the original conditional jump that jumps back to the original program execution. This tick increment happens transparently to normal program logical flow. Note that this dynamic instrumentation is only necessary for programs that have not received static instrumentation via custom compiler plugins (see below).
-
-In order to do this whole process outlined above, `rr` must know how to hunt for conditional jumps in program code. It is difficult to simply start searching the whole binary for conditional jump instructions. Here symbol tables help. Linux distributions usually strip out all symbol information from programs. Using `debuginfod`, Software Counters mode `rr` can download the debug information files to get the function address range information. This allows Software Counters mode `rr` to know which address ranges to hunt for conditional jumps in the binary/shared object. (For programs _you_ are creating/customizing, don't strip the symbol table as the debugging information is not available from the Linux distribution's `debuginfod` servers)
-
-Fetching of debugging info happens transparently and automatically. Sometimes it may take some time to download stuff from the `debuginfod` servers. When it is taking too long, `rr` when recording may show you a message on stderr like this (example):
-
-```
-=== Please wait, it might take some more time to fetch debugging information for /usr/bin/gcc 
-   (it will be cached for fast access in the future)...
-```
 
 # What are the files being created in `~/.cache/rr` ?
 
@@ -330,38 +252,6 @@ As mentioned in the above answer, Software Counters mode `rr` needs to know wher
 If Software Counters mode `rr` had to hunt again and again for these conditional branch instructions, it would cost CPU time. `~/.cache/rr` stores the location of these conditional jump instructions that need to be patched. Each file in `~/.cache/rr` stores the location of various conditional jump instructions for a particular binary / shared object only. As each ELF object contains a unique build id, each file is named after the build id. So if there are two versions of `firefox` each on would have a separate file in `~/.cache/rr`.
 
 The cache is just a real cache. You could delete it and Software Counters mode record/replay would still work properly. The purpose of this cache is just to avoid "hunting" for the locations of these conditional branch instructions repeatedly.
-
-# Is an internet connection required to run the Software Counters mode `rr` ?
-
-Short answer: _Sometimes during recording. It depends._
-
-Longer answer: Software Counters mode `rr` when debugging a program will occationally need to fetch
-debugging information (this debugging information is stored in `~/.cache/debuginfod_client`). When
-it does that, an internet connection is required. When recording the program _again_, an internet
-connection will usually _not_ be required due to caching in `~/.cache/debuginfod_client`.
-
-During replay, debugging information would have already been fetched and stored in `~/.cache/debuginfod_client`
-so an internet connection would not be required.
-
-# Are there some special settings required to debug programs in `gdb` ?
-
-`rr replay -W` will start debugging the program in `gdb` with the ability to run the program in reverse as expected.
-
-In general it is a very useful to type:
-
-```gdb
-(gdb) set debuginfod enabled on
-```
-
-Equivalently, you can also add this line to your `~/.config/gdb/gdbinit`
-
-```
-set debuginfod enable on
-```
-
-This additional line is useful even when doing `rr` record/replay with HW performance counters.
-
-This line will allow `gdb` to automatically use debuginfod when you want to debug binaries / shared libraries provided by the system e.g. libc.so.
 
 # Isn't dynamic instrumentation slow and/or fragile ?
 _Or how I learned to love compiler plugins_ 
