@@ -281,7 +281,7 @@ compiler plugins are only available for `gcc` and `clang`.
 
 ## Compiler Plugin usage example
 
-There are two versions of the compiler plugin `libSoftwareCountersGcc.so` for gcc 13/14 
+There are two versions of the compiler plugin `libSoftwareCountersGcc.so` for gcc 13/14/15 
 and `libSoftwareCounters.so` for clang 18/19/20.
 
 ```bash
