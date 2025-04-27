@@ -105,6 +105,44 @@ $ rr record -W -- <your-program>
 $ rr replay -W 
 ```
 
+Say you want to use one of the compiler plugins. **Static instrumentation
+is optional when using software counters but can be useful for reliability
+and robustness**.
+
+Say you are using gcc:
+```bash
+# Assume you have gcc 14 installed.
+# Therefore you need to compile your C/C++ programs with the gcc 14 compiler plugin
+# (adjust the major version number for your particular compiler)
+$ nix shell .#rr .#libSoftwareCountersGcc14
+$ COMPILER_PLUGIN="$(nix eval --raw .#libSoftwareCountersGcc14)/lib64/libSoftwareCounters.so"
+# or gcc for C programs
+$ g++ -fplugin=$COMPILER_PLUGIN -o hello hello.cpp
+
+# record
+$ rr record -W -- hello
+
+# replay
+$ rr replay -W
+```
+
+For clang, this is very similar:
+```bash
+# Assume you have clang 19 installed.
+# Therefore you need to compile your c/c++ programs with the clang 19 compiler plugin
+# (adjust the major version number for your particular compiler)
+$ nix shell .#rr .#libSoftwareCountersClang19
+$ COMPILER_PLUGIN="$(nix eval --raw .#libSoftwareCountersClang19)/lib64/libSoftwareCounters.so"
+# or clang for C programs
+$ clang++ -fpass-plugin=$COMPILER_PLUGIN -o hello hello.cpp
+
+# record
+$ rr record -W -- hello
+
+# replay
+$ rr replay -W
+```
+
 #### aarch64 macOS 
 
 To use _Software Counters mode_ `rr` on apple silicon (i.e. aarch64) macOS, you need to
