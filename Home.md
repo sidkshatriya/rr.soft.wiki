@@ -95,11 +95,13 @@ Here is a quick way to get started with `nix`. Make sure nix flakes are enabled.
 ```bash
 $ git clone https://github.com/sidkshatriya/rr.soft
 $ cd rr.soft
+# Enter a shell with rr available
 $ nix shell .#rr
-# You now have Software Counters mode rr available to you !
+# Execute `which rr` to make sure Software Counters mode rr is available
+# You can now run Software Counters mode rr 😄 !
 $ rr record -W -- <your-program>
 ...
-# debug it !
+# debug it 😄 !
 $ rr replay -W 
 ```
 
