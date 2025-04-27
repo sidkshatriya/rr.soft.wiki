@@ -61,6 +61,7 @@ However, if you're encountering errors during record/replay you can try to the f
 $ rr record -W --scs=never-jii <your-program>
 
 # Most minimalistic instrumentation strategy. Use only when you want raw speed
+# **Also useful when you're facing problems when recording**
 $ rr record -W --scs=minimal <your-program>
 
 # The --scs flag is only relevant during recording. Omit it for replay.
