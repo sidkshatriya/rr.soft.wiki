@@ -161,7 +161,7 @@ mode rr internally).
 ```bash
 $ cd rr.soft/compiler-plugins/SoftwareCountersClangPlugin
 
-# This will build and install libSoftwareCounters.so to ~/
+# This will build and install libSoftwareCountersClang.so to ~/
 $ make install INSTALL_PATH=~/
 ```
 
@@ -185,9 +185,10 @@ $ cd build
 
 # Make sure ~/.local/bin is in your PATH environment variable
 # ‼️ It is critical to build rr in Release mode for good performance
-# Assuming the Software Counters Plugin is `~/libSoftwareCounters.so`
+# Assuming the Software Counters Plugin is `~/libSoftwareCountersClang.so`
+# This builds rr.soft using clang and clang++ by default
 $ cmake .. -GNinja -DCMAKE_INSTALL_PREFIX=~/.local -DCMAKE_BUILD_TYPE=Release \
-  -DSOFTWARE_COUNTERS_PLUGIN=~/libSoftwareCounters.so
+  -DSOFTWARE_COUNTERS_PLUGIN=~/libSoftwareCountersClang.so
 $ ninja install -j
 
 # Test that record/replay works !
@@ -282,7 +283,7 @@ compiler plugins are only available for `gcc` and `clang`.
 ## Compiler Plugin usage example
 
 There are two versions of the compiler plugin `libSoftwareCountersGcc.so` for gcc 13/14/15 
-and `libSoftwareCounters.so` for clang 18/19/20.
+and `libSoftwareCountersClang.so` for clang 18/19/20.
 
 ```bash
 # Please note that it is NOT compulsory to do statically instrument with the plugin !
@@ -294,7 +295,7 @@ $ g++ -g -O2 -o hello -fplugin=$HOME/libSoftwareCountersGcc.so hello.cpp
 
 # Clang plugin will work with clang and clang++
 # Assume the plugin is stored in $HOME for the purposes of this example
-$ clang++ -g -O2 -o hello -fpass-plugin=$HOME/libSoftwareCounters.so hello.cpp
+$ clang++ -g -O2 -o hello -fpass-plugin=$HOME/libSoftwareCountersClang.so hello.cpp
 
 # Due to static instrumentation, software counters record/replay can be faster and more robust
 $ rr record -W ./hello
