@@ -99,6 +99,7 @@ $ cd rr.soft
 $ nix shell .#rr
 # Execute `which rr` to make sure Software Counters mode rr is available
 # You can now run Software Counters mode rr 😄 !
+$ cd <wherever-you-need-to>
 $ rr record -W -- <your-program>
 ...
 # debug it 😄 !
@@ -116,6 +117,8 @@ Say you are using gcc:
 # (adjust the major version number for your particular compiler)
 $ nix shell .#rr .#libSoftwareCountersGcc14
 $ COMPILER_PLUGIN="$(nix eval --raw .#libSoftwareCountersGcc14)/lib64/libSoftwareCounters.so"
+
+$ cd <wherever-you-need-to>
 # or gcc for C programs
 $ g++ -fplugin=$COMPILER_PLUGIN -o hello hello.cpp
 
@@ -133,6 +136,8 @@ For clang, this is very similar:
 # (adjust the major version number for your particular compiler)
 $ nix shell .#rr .#libSoftwareCountersClang19
 $ COMPILER_PLUGIN="$(nix eval --raw .#libSoftwareCountersClang19)/lib64/libSoftwareCounters.so"
+
+$ cd <wherever-you-need-to>
 # or clang for C programs
 $ clang++ -fpass-plugin=$COMPILER_PLUGIN -o hello hello.cpp
 
