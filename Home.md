@@ -96,9 +96,11 @@ Here is a quick way to get started with `nix`. Make sure nix flakes are enabled.
 $ git clone https://github.com/sidkshatriya/rr.soft
 $ cd rr.soft
 $ nix shell .#rr
-# You now have rr available to you !
-$ rr record -W -- ls
-$ rr replay -a -W
+# You now have Software Counters mode rr available to you !
+$ rr record -W -- <your-program>
+...
+# debug it !
+$ rr replay -W 
 ```
 
 #### aarch64 macOS 
