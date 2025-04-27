@@ -74,22 +74,47 @@ _TODO: Document the various strategies in more detail_
 
 # What Linux distributions work with `rr.soft` ?
 
+Linux `aarch64` and `x86-64` platforms are supported for software counters record/replay.
+
+(32-bit) `x86` is not planned to be supported, even in the future.
+
 Currently the following distributions have been tested:
 - Fedora 40, 41, 42 [Fedora is tested with _Software Counters mode_ rr the most thoroughly so is the recommended distro]
 - Ubuntu 24.10, 25.04
 - Debian Unstable
 
-Other distributions should work too !
+#### Other Linux distributions can use the `nix` package manager
 
-aarch64 and x86-64 is supported for software counters record/replay.
+If your distribution is not listed above, don't worry, A `flake.nix`
+file is also included in git repo. This means that if you have the `nix` package
+manager installed on your Linux installation you can build and install
+_Software Counters mode_ `rr` there too !
 
-_If you are using aarch64, use distributions with Linux kernel version >= 6.12
+Here is a quick way to get started with `nix`. Make sure nix flakes are enabled.
+
+```bash
+$ git clone https://github.com/sidkshatriya/rr.soft
+$ cd rr.soft
+$ nix shell .#rr
+# You now have rr available to you !
+$ rr record -W -- ls
+$ rr replay -a -W
+```
+
+#### aarch64 macOS 
+
+To use _Software Counters mode_ `rr` on apple silicon (i.e. aarch64) macOS, you need to
+first install one of the above distributions on a Linux VM (Virtual Machine) and then 
+follow the standard installation instructions.
+
+#### Other tips
+
+_If you are using aarch64, please use distributions with Linux kernel version >= 6.12
 for best results._
 
 ### Running _Software Counters mode_ `rr` within a container
 
-Note that it is _not_ neccessary that to run the above distributions
-in a VM or on bare metal. You could simply run the distribution in a container
+You could simply run the distribution in a container
 using something like [podman](https://github.com/containers/podman) or 
 [distrobox](https://github.com/89luca89/distrobox).
 
@@ -102,7 +127,7 @@ $ distrobox create --image fedora:42 --name fedora42
 
 # Install Build Dependencies
  
-Note that this is slightly different from https://github.com/rr-debugger/rr/wiki/Building-And-Installing
+Note that this is slightly different from upstream https://github.com/rr-debugger/rr/wiki/Building-And-Installing
 because of additional packages needed when doing record/replay with software counters. 
 
 ## Fedora (Tested on Fedora 40, 41 and 42)
