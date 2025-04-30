@@ -121,6 +121,8 @@ $ COMPILER_PLUGIN="$(nix eval --raw .#libSoftwareCountersGcc14)/lib64/libSoftwar
 
 $ cd <wherever-you-need-to>
 # or gcc for C programs
+# (On aarch64 specify an additional flag -march=armv8.3-a+lse )
+# (the plugin requires your aarch64 platform to support LSE instructions)
 $ g++ -fplugin=$COMPILER_PLUGIN -o hello hello.cpp
 
 # record
@@ -140,6 +142,8 @@ $ COMPILER_PLUGIN="$(nix eval --raw .#libSoftwareCountersClang19)/lib64/libSoftw
 
 $ cd <wherever-you-need-to>
 # or clang for C programs
+# (On aarch64 specify an additional flag -march=armv8.3-a+lse )
+# (the plugin requires your aarch64 platform to support LSE instructions)
 $ clang++ -fpass-plugin=$COMPILER_PLUGIN -o hello hello.cpp
 
 # record
@@ -364,13 +368,13 @@ and `libSoftwareCountersClang.so` for clang 18/19/20.
 
 # GCC plugin will work with gcc and g++
 # Assume the plugin is stored in $HOME for the purposes of this example
-# (On aarch64 specify an additional flag: -march=armv8.3-a+lse)
+# (On aarch64 specify an additional flag -march=armv8.3-a+lse )
 # (the plugin requires your aarch64 platform to support LSE instructions)
 $ g++ -g -O2 -o hello -fplugin=$HOME/libSoftwareCountersGcc.so hello.cpp
 
 # Clang plugin will work with clang and clang++
 # Assume the plugin is stored in $HOME for the purposes of this example
-# (On aarch64 specify an additional flag: -march=armv8.3-a+lse)
+# (On aarch64 specify an additional flag -march=armv8.3-a+lse )
 # (the plugin requires your aarch64 platform to support LSE instructions)
 $ clang++ -g -O2 -o hello -fpass-plugin=$HOME/libSoftwareCountersClang.so hello.cpp
 
