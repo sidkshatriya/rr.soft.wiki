@@ -347,10 +347,8 @@ pure dynamic instrumentation.
 Record/replay for the statically instrumented code, while faster than dynamically instrumented code, is sadly still slower than traditional `rr` with HW performance counters but using software counters can be (a) more reliable in some contexts 
 (CPU HW performance counters are supposed to be fully deterministic and reliable but sometimes that is not the case) and; (b) the only possibility in some environments like containers or cloud VMs.
 
-The statically instrumented binary built using the compiler plugin will run faster when compared with pure dynamic
-instrumented. Note that **dynamic instrumentation for some parts of the program e.g. the dynamically
-loaded `libc.so` will still happen automatically though, even though the main program may have been statically instrumented
-with the compiler plugin**.
+The statically instrumented binary built using the compiler plugin will run more reliably when compared with pure dynamic instrumented. Note that dynamic instrumentation for some parts of the program e.g. the dynamically loaded `libc.so` will still happen automatically though, even though the main program may have been statically instrumented
+with the compiler plugin.
 
 **Please note that using this compiler plugins is optional for the programs you are developing, the fallback is always dynamic instrumentation. Reach for these compiler plugins only when the deterministic record/replay is slow or fragile**
 
@@ -392,8 +390,6 @@ $ ./hello
 ```
 
 # Why is Software Counters mode feature not upstreamed to [`rr`](https://github.com/rr-debugger/rr.git) ?
-
-It may be in the future.
 
 The ability to run `rr` without CPU HW performance counters is a large feature patch and 
 would require additional time and effort to get merged upstream. It also depends on whether `rr` maintainers
