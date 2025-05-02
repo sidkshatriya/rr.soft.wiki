@@ -209,7 +209,7 @@ $ sudo apt update -y
 $ sudo apt upgrade -y
 $ sudo apt install cmake ninja-build clang gcc g++ librocksdb-dev gdb lldb \
 libzydis-dev pkg-config python3-pexpect capnproto libcapnp-dev \
-fd-find gcc-14-plugin-dev
+fd-find gcc-14-plugin-dev libssl-dev
 ```
 
 # Building & Installing
