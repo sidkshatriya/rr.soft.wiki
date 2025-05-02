@@ -199,7 +199,7 @@ gcc-plugin-devel openssl-devel
 $ sudo apt update -y
 $ sudo apt upgrade -y
 $ sudo apt install cmake ninja-build gcc g++ clang librocksdb-dev gdb lldb libzydis-dev \
-pkg-config python3-pexpect capnproto libcapnp-dev fd-find gcc-14-plugin-dev g++
+pkg-config python3-pexpect capnproto libcapnp-dev fd-find gcc-14-plugin-dev g++ libssl-dev
 ```
 
 ## Debian (Tested on Debian Unstable)
