@@ -190,7 +190,7 @@ $ sudo dnf install cmake ninja-build g++ gcc clang llvm-devel rocksdb rocksdb-de
 bzip2-devel gflags gflags-devel snappy snappy-devel zlib zlib-devel lz4 lz4-devel \
 zstd libzstd-devel zlib-ng-compat-devel zydis zydis-devel zycore-c zycore-c-devel \
 capnproto capnproto-libs capnproto-devel gdb lldb python3-pexpect fd-find \
-gcc-plugin-devel
+gcc-plugin-devel openssl-devel
 ```
 
 ## Ubuntu (Tested on 24.10 and 25.04)
