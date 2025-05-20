@@ -99,6 +99,10 @@ _Software Counters mode_ `rr` there too !
 
 Here is a quick way to get started with `nix`. Make sure nix flakes are enabled.
 
+<details>
+
+<summary>Click to expand</summary>
+
 ```bash
 $ git clone https://github.com/sidkshatriya/rr.soft
 $ cd rr.soft
@@ -158,6 +162,8 @@ $ rr record -W -- hello
 # replay
 $ rr replay -W
 ```
+
+</details>
 
 #### aarch64 macOS 
 
