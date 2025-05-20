@@ -51,7 +51,7 @@ Continue reading for detailed information on how to build _Software Counters mod
 
 <details>
 
-<summary>Click to expand</summary>
+<summary>Click to expand/collapse</summary>
 
 By default, there are various strategies to do dynamic instrumentation and they have their tradeoffs. Some dynamic
 instrumentation approaches make record/replay more robust but slower. Others faster but then more fragile. 
@@ -101,7 +101,7 @@ Here is a quick way to get started with `nix`. Make sure nix flakes are enabled.
 
 <details>
 
-<summary>Click to expand</summary>
+<summary>Click to expand/collapse</summary>
 
 ```bash
 $ git clone https://github.com/sidkshatriya/rr.soft
