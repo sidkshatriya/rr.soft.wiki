@@ -49,6 +49,10 @@ Continue reading for detailed information on how to build _Software Counters mod
 
 ## [Optional] Additional knobs
 
+<details>
+
+<summary>Click to expand</summary>
+
 By default, there are various strategies to do dynamic instrumentation and they have their tradeoffs. Some dynamic
 instrumentation approaches make record/replay more robust but slower. Others faster but then more fragile. 
 
@@ -72,6 +76,8 @@ Here `--scs` means "Software Counting Strategy". `never-jii` is a instrumentatio
 more things upfront and less things "just in time" (hence the awkward "jii" moniker).
 
 _TODO: Document the various strategies in more detail_
+
+</details>
 
 # What Linux distributions work with `rr.soft` ?
 
