@@ -258,6 +258,11 @@ it is necessary to build the `clang` plugin at least (as that is used by Softwar
 mode rr internally).
  
 ### Step 1a: Building the `clang` plugin (compulsory)
+
+Please note that the `clang` plugin can be built with `clang` 18, 19 and 20.
+
+Please note that the compiler plugins depend on compiler internals. If you built the `clang` plugin with `clang` 18 then use the plugin with `clang` 18 only. If you built it with `clang` 19 then use with `clang` 19 only (and so forth).
+
 ```bash
 $ cd rr.soft/compiler-plugins/SoftwareCountersClangPlugin
 
@@ -266,6 +271,11 @@ $ make install INSTALL_PATH=~/
 ```
 
 ### Step 1b: Building the `gcc` plugin (optional)
+
+Please note that the `gcc` plugin can be built with `gcc` 13, 14 and 15.
+
+Please note that the compiler plugins depend on compiler internals. If you built the `gcc` plugin with `gcc` 13 then use the plugin with `gcc` 13 only. If you built it with `gcc` 14 then use with `gcc` 14 only (and so forth).
+
 ```bash
 $ cd rr.soft/compiler-plugins/SoftwareCountersGccPlugin
 
