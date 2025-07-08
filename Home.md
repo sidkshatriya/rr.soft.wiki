@@ -202,7 +202,7 @@ $ sudo dnf install cmake ninja-build g++ gcc clang llvm-devel rocksdb rocksdb-de
 bzip2-devel gflags gflags-devel snappy snappy-devel zlib zlib-devel lz4 lz4-devel \
 zstd libzstd-devel zlib-ng-compat-devel zydis zydis-devel zycore-c zycore-c-devel \
 capnproto capnproto-libs capnproto-devel gdb lldb python3-pexpect fd-find \
-gcc-plugin-devel openssl-devel
+gcc-plugin-devel openssl-devel git-core
 ```
 
 ## Ubuntu (Tested on 24.10 and 25.04, Very minimally tested on 24.04)
@@ -212,7 +212,7 @@ For `24.04`, `24.10` and `25.04`:
 $ sudo apt update -y
 $ sudo apt upgrade -y
 $ sudo apt install cmake ninja-build gcc g++ clang librocksdb-dev gdb lldb libzydis-dev \
-pkg-config python3-pexpect capnproto libcapnp-dev fd-find g++ libssl-dev
+pkg-config python3-pexpect capnproto libcapnp-dev fd-find g++ libssl-dev git
 ```
 
 For `24.10` and `25.04`:
@@ -232,7 +232,7 @@ $ sudo apt update -y
 $ sudo apt upgrade -y
 $ sudo apt install cmake ninja-build clang gcc g++ librocksdb-dev gdb lldb \
 libzydis-dev pkg-config python3-pexpect capnproto libcapnp-dev \
-fd-find gcc-14-plugin-dev libssl-dev
+fd-find gcc-14-plugin-dev libssl-dev git
 ```
 
 # Building & Installing
