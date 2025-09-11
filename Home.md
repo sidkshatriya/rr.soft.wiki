@@ -194,6 +194,8 @@ $ distrobox create --image fedora:42 --name fedora42
 Note that this is slightly different from upstream https://github.com/rr-debugger/rr/wiki/Building-And-Installing
 because of additional packages needed when doing record/replay with software counters. 
 
+Please note that rr.soft requires clang 18+ or gcc 13+ to build properly.
+ 
 ## Fedora (Tested on Fedora 40, 41 and 42)
 
 ```bash
